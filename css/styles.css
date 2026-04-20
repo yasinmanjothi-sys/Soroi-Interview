@@ -1,0 +1,891 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&display=swap');
+
+@font-face {
+  font-family: 'Canela';
+  src: url('../fonts/Canela-Light-Trial.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Canela';
+  src: url('../fonts/Canela-LightItalic-Trial.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+}
+
+:root {
+  --cream: #F5F0E8;
+  --taupe: #766553;
+  --gold: #8B6914;
+  --sand: #C4956A;
+  --earth: #3D2B1F;
+  --charcoal: #2C2C2C;
+  --ocean: #1A5F7A;
+  --lagoon: #4BA3C3;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAVIGATION ───────────────────────────────────── */
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: var(--cream);
+  border-bottom: 0.5px solid rgba(196, 149, 106, 0.3);
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  overflow: visible;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo-img {
+  height: 72px;
+  width: auto;
+  display: block;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+}
+
+.nav-download {
+  display: inline-block;
+  border: 0.5px solid var(--taupe);
+  background: none;
+  padding: 7px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--taupe);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-download:hover {
+  background: var(--taupe);
+  color: var(--cream);
+}
+
+@media (max-width: 768px) {
+  nav {
+    padding: 0 20px;
+  }
+  .nav-links a:not(.nav-download) {
+    display: none;
+  }
+}
+
+/* ── SCROLL ANIMATIONS ────────────────────────────── */
+
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── SECTION COMMON ───────────────────────────────── */
+
+.section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--sand);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 16px;
+}
+
+/* ── HERO ─────────────────────────────────────────── */
+
+#hero {
+  height: 100vh;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  position: relative;
+}
+
+.hero-headline {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 72px;
+  color: var(--taupe);
+  line-height: 1.1;
+}
+
+.hero-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-top: 20px;
+}
+
+.hero-rule {
+  width: 50px;
+  height: 0.5px;
+  background: var(--lagoon);
+  margin: 24px auto;
+}
+
+.hero-credit {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--taupe);
+  opacity: 0.6;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.5px;
+  height: 36px;
+  background: var(--taupe);
+  opacity: 0.4;
+  animation: pulse-scroll 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse-scroll {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (max-width: 768px) {
+  .hero-headline {
+    font-size: 40px;
+  }
+}
+
+/* ── INSTAGRAM ────────────────────────────────────── */
+
+#instagram {
+  padding: 120px 48px;
+  background: var(--cream);
+}
+
+#instagram .section-header {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#instagram h2 {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 44px;
+  color: var(--taupe);
+  margin-bottom: 16px;
+}
+
+#instagram .section-body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--taupe);
+  opacity: 0.7;
+}
+
+/* ── INSTAGRAM TWO-COLUMN LAYOUT ─────────────────── */
+
+.instagram-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 60px auto 0;
+}
+
+.phone-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.phone-chevrons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.chevron-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+
+.chevron-btn:hover { opacity: 1; }
+.chevron-btn svg { display: block; }
+
+@media (max-width: 768px) {
+  .chevron-btn { display: none; }
+}
+
+/* CSS phone shell — iPhone 15 Pro proportions */
+.phone-shell {
+  width: 242px;
+  background: #0d0d0f;
+  border-radius: 44px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255,255,255,0.07),
+    0 0 0 1px #050507,
+    0 48px 96px rgba(0,0,0,0.5);
+  user-select: none;
+}
+
+/* Volume buttons (left) */
+.phone-shell::before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 88px;
+  width: 3px;
+  height: 28px;
+  background: #1c1c1e;
+  border-radius: 2px 0 0 2px;
+  box-shadow: 0 38px 0 #1c1c1e;
+}
+
+/* Power button (right) */
+.phone-shell::after {
+  content: '';
+  position: absolute;
+  right: -3px;
+  top: 108px;
+  width: 3px;
+  height: 56px;
+  background: #1c1c1e;
+  border-radius: 0 2px 2px 0;
+}
+
+.phone-status-bar {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phone-dynamic-island {
+  width: 88px;
+  height: 26px;
+  background: #000;
+  border-radius: 14px;
+}
+
+.phone-screen-wrap {
+  margin: 0 5px;
+  overflow: hidden;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.phone-home-bar {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phone-home-bar::after {
+  content: '';
+  width: 72px;
+  height: 3.5px;
+  background: rgba(255,255,255,0.28);
+  border-radius: 2px;
+}
+
+
+/* Instagram post UI */
+.ig-top-bar {
+  height: 44px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  background: white;
+  position: relative;
+  z-index: 3;
+}
+
+.ig-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--sand);
+  flex-shrink: 0;
+}
+
+.ig-username {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--charcoal);
+  margin-left: 8px;
+  flex: 1;
+}
+
+.ig-dots {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  color: var(--charcoal);
+  letter-spacing: 2px;
+}
+
+/* inner screen width = 242 - 5*2 = 232px; 4:5 portrait = 232 * 1.25 = 290px */
+.ig-carousel-area {
+  height: 290px;
+  position: relative;
+  overflow: hidden;
+  background: #1a1a1a;
+  flex-shrink: 0;
+}
+
+.ig-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: transform;
+}
+
+/* Each slide is a stacking context — img/overlay/text are all absolute */
+.ig-slide {
+  flex-shrink: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.ig-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 0;
+}
+
+.ig-slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.18);
+  z-index: 1;
+}
+
+.ig-slide-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2;
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 14px;
+  color: white;
+  text-align: center;
+  line-height: 1.45;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
+}
+
+.ig-slide-text.dark {
+  color: var(--taupe);
+  text-shadow: none;
+}
+
+.ig-dots-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 0;
+  background: white;
+  flex-shrink: 0;
+}
+
+.ig-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(196, 149, 106, 0.35);
+  cursor: pointer;
+  transition: background 0.2s;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.ig-dot.active {
+  background: var(--taupe);
+}
+
+.ig-bottom-bar {
+  padding: 8px 12px 6px;
+  background: white;
+  flex-shrink: 0;
+}
+
+.ig-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.ig-actions-left {
+  display: flex;
+  gap: 14px;
+}
+
+.ig-actions span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  color: var(--charcoal);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.ig-caption {
+  font-size: 9px;
+  color: var(--charcoal);
+  line-height: 1.4;
+}
+
+.ig-caption .ig-cap-user {
+  font-weight: 500;
+}
+
+.ig-caption .ig-cap-tags {
+  color: var(--lagoon);
+  display: block;
+  margin-top: 2px;
+}
+
+.ig-hint {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--sand);
+  letter-spacing: 0.1em;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* ── SLIDES GRID ──────────────────────────────────── */
+
+.slides-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  max-width: 860px;
+  margin: 48px auto 0;
+}
+
+.grid-slide {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.grid-slide:hover {
+  opacity: 0.82;
+  transform: scale(1.04);
+}
+
+@media (max-width: 768px) {
+  .slides-grid {
+    max-width: 100%;
+    gap: 4px;
+  }
+}
+
+/* ── LIGHTBOX ─────────────────────────────────────── */
+
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.93);
+  z-index: 500;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox.active {
+  display: flex;
+}
+
+#lb-img {
+  max-width: min(90vw, 700px);
+  max-height: 88vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 3px;
+}
+
+.lb-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.65);
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.lb-close:hover { color: white; }
+
+.lb-prev,
+.lb-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.55);
+  font-size: 56px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 16px;
+  transition: color 0.2s;
+}
+.lb-prev:hover, .lb-next:hover { color: white; }
+.lb-prev { left: 8px; }
+.lb-next { right: 8px; }
+
+.lb-counter {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: rgba(255,255,255,0.45);
+  white-space: nowrap;
+}
+
+/* ── POSTER ───────────────────────────────────────── */
+
+#poster {
+  padding: 120px 48px;
+  background: var(--earth);
+}
+
+#poster .section-header {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#poster .section-label {
+  color: var(--sand);
+}
+
+#poster h2 {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 44px;
+  color: white;
+  margin-bottom: 16px;
+}
+
+#poster .section-body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--sand);
+  opacity: 0.8;
+}
+
+.poster-frame {
+  max-width: 480px;
+  margin: 60px auto 0;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.4);
+}
+
+.poster-frame img {
+  width: 100%;
+  display: block;
+}
+
+/* ── BROCHURE ─────────────────────────────────────── */
+
+#brochure {
+  padding: 120px 48px;
+  background: var(--cream);
+}
+
+#brochure .section-header {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#brochure h2 {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 44px;
+  color: var(--taupe);
+  margin-bottom: 16px;
+}
+
+#brochure .section-body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--taupe);
+  opacity: 0.7;
+}
+
+.brochure-viewer {
+  max-width: 480px;
+  margin: 60px auto 0;
+}
+
+.brochure-pages {
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.14);
+}
+
+.brochure-page {
+  display: none;
+}
+
+.brochure-page.active {
+  display: block;
+}
+
+.brochure-page img {
+  width: 100%;
+  display: block;
+}
+
+.flipbook-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.flipbook-controls button {
+  background: none;
+  border: 0.5px solid var(--taupe);
+  color: var(--taupe);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.flipbook-controls button:hover {
+  background: var(--taupe);
+  color: var(--cream);
+}
+
+#page-status {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--sand);
+  letter-spacing: 0.1em;
+}
+
+.flipbook-hint {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--sand);
+  opacity: 0.7;
+  text-align: center;
+  margin-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .brochure-viewer {
+    max-width: 90vw;
+  }
+}
+
+/* ── REEL ─────────────────────────────────────────── */
+
+#reel {
+  padding: 120px 48px;
+  background: var(--charcoal);
+}
+
+#reel .section-header {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#reel .section-label {
+  color: var(--sand);
+}
+
+#reel h2 {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 44px;
+  color: white;
+  margin-bottom: 16px;
+}
+
+#reel .section-body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--sand);
+  opacity: 0.8;
+}
+
+.reel-container {
+  max-width: 720px;
+  margin: 60px auto 0;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+.reel-container video {
+  width: 100%;
+  display: block;
+  background: #000;
+}
+
+/* ── FOOTER ───────────────────────────────────────── */
+
+footer {
+  background: var(--earth);
+  padding: 80px 48px;
+  text-align: center;
+}
+
+.footer-headline {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 48px;
+  color: white;
+}
+
+.footer-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sand);
+  margin-top: 16px;
+}
+
+.footer-rule {
+  width: 40px;
+  height: 0.5px;
+  background: var(--lagoon);
+  margin: 24px auto;
+}
+
+.footer-url {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── GENERAL MOBILE ───────────────────────────────── */
+
+@media (max-width: 768px) {
+  #instagram,
+  #poster,
+  #brochure,
+  #reel {
+    padding: 80px 24px;
+  }
+
+  footer {
+    padding: 60px 24px;
+  }
+
+  .phone-shell {
+    width: 260px;
+  }
+
+  .footer-headline {
+    font-size: 32px;
+  }
+}
