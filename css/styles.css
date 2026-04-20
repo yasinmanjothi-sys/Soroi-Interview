@@ -243,6 +243,282 @@ nav {
   opacity: 0.7;
 }
 
+/* ── THE CONCEPT ─────────────────────────────────── */
+
+#concept {
+  background: var(--cream);
+  padding: 120px 48px;
+}
+
+.concept-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.concept-headline {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 52px;
+  color: var(--taupe);
+  line-height: 1.1;
+  margin-bottom: 0;
+}
+
+.concept-rule {
+  width: 40px;
+  height: 0.5px;
+  background: var(--lagoon);
+  margin: 32px 0;
+}
+
+.concept-body {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--charcoal);
+  opacity: 0.85;
+  margin-bottom: 20px;
+  max-width: 640px;
+}
+
+.concept-quote {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 26px;
+  color: var(--taupe);
+  line-height: 1.5;
+  border-left: 1.5px solid var(--sand);
+  padding-left: 28px;
+  margin: 48px 0 0;
+}
+
+@media (max-width: 768px) {
+  .concept-headline { font-size: 36px; }
+  .concept-quote { font-size: 20px; }
+}
+
+/* ── THE AUDIENCE ─────────────────────────────────── */
+
+#audience {
+  background: var(--earth);
+  padding: 120px 48px;
+}
+
+.audience-header {
+  max-width: 600px;
+  margin: 0 auto 72px;
+  text-align: center;
+}
+
+.audience-header .section-label {
+  color: var(--sand);
+}
+
+.audience-header h2 {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 48px;
+  color: white;
+  line-height: 1.15;
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  max-width: 900px;
+  margin: 0 auto;
+  background: rgba(196, 149, 106, 0.2);
+}
+
+.audience-card {
+  background: var(--earth);
+  padding: 48px 40px;
+}
+
+.audience-region {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 32px;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.audience-markets {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--sand);
+  text-transform: uppercase;
+}
+
+.audience-rule {
+  width: 32px;
+  height: 0.5px;
+  background: var(--lagoon);
+  margin: 24px 0;
+}
+
+.audience-traits {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.audience-traits li {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  padding-left: 14px;
+  position: relative;
+}
+
+.audience-traits li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--sand);
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .audience-grid { grid-template-columns: 1fr; }
+  .audience-header h2 { font-size: 36px; }
+}
+
+/* ── VISUAL LANGUAGE ──────────────────────────────── */
+
+#visual-language {
+  background: var(--cream);
+  padding: 120px 48px;
+}
+
+.vl-header {
+  max-width: 600px;
+  margin: 0 auto 72px;
+  text-align: center;
+}
+
+.vl-header h2 {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 44px;
+  color: var(--taupe);
+  margin-bottom: 16px;
+}
+
+.colour-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto 80px;
+}
+
+.colour-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.swatch-block {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 3px;
+}
+
+.swatch-name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--charcoal);
+  text-align: center;
+  line-height: 1.3;
+}
+
+.swatch-hex {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--taupe);
+  opacity: 0.65;
+  text-align: center;
+}
+
+.type-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  max-width: 900px;
+  margin: 0 auto;
+  border: 0.5px solid rgba(196,149,106,0.3);
+}
+
+.type-sample {
+  flex: 1;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.type-divider {
+  width: 0.5px;
+  background: rgba(196,149,106,0.3);
+  flex-shrink: 0;
+}
+
+.type-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+.type-specimen {
+  line-height: 1.2;
+}
+
+.type-canela {
+  font-family: 'Canela', serif;
+  font-weight: 300;
+  font-size: 28px;
+  color: var(--taupe);
+}
+
+.type-sans {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  color: var(--charcoal);
+  opacity: 0.8;
+}
+
+.type-label-specimen {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+.type-detail {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--taupe);
+  opacity: 0.55;
+}
+
+@media (max-width: 768px) {
+  .colour-grid { grid-template-columns: repeat(3, 1fr); }
+  .type-row { flex-direction: column; }
+  .type-divider { width: 100%; height: 0.5px; }
+  .vl-header h2 { font-size: 36px; }
+}
+
 /* ── INSTAGRAM TWO-COLUMN LAYOUT ─────────────────── */
 
 .instagram-layout {
